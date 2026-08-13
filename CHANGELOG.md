@@ -226,7 +226,7 @@
 ### Added
 - Clean native project structure.
 - Nuke package bootstrap and native SOGImport menu command.
-- Independent full-sample SOG v2 validation tool.
+- Independent full-sample SOG validation tool.
 - Build, install, test, and milestone documentation.
 
 ### Fixed
@@ -234,7 +234,7 @@
 - Negative Scale values are prevented during native attribute authoring.
 
 ### Validated
-- Complete Vegetables SOG v2 archive and all primary attribute images.
+- Complete Vegetables SOG archive and all primary attribute images.
 - Position, scale, quaternion, SH0, and opacity equations.
 - 2,550,850 decoded records with finite primary properties.
 

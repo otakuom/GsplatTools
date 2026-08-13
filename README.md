@@ -2,7 +2,7 @@
 
 Native Gaussian Splat compositing tools for Foundry Nuke.
 
-GSplatTools imports compressed SOG v2 Gaussian splats into Nuke's native `ParticleField3DGaussianSplat` workflow, where they can be rendered with `SplatRender` and combined with standard Nuke compositing tools.
+GSplatTools imports compressed SOG Gaussian splats into Nuke's native `ParticleField3DGaussianSplat` workflow, where they can be rendered with `SplatRender` and combined with standard Nuke compositing tools.
 
 Developed by **Omkar Kore**.
 
@@ -22,7 +22,7 @@ Linux and macOS source/build groundwork is included, but those binaries have not
 
 ### SOGImport
 
-- Native SOG v2 decoding
+- Native SOG decoding
 - Position, scale, orientation, opacity, and SH0-SH3 data
 - Native Nuke Gaussian primitive output
 - Independent viewport percentage and SH controls
@@ -118,7 +118,7 @@ The example images above are Nuke renders made with GSplatTools from **[Nelson G
 
 ## Current boundaries
 
-- Static SOG v2 only
+- Static SOG only
 - No 4DGS playback
 - No native splat editing or brush/lasso picking
 - No native Gaussian GeoLight relighting or self-shadow renderer

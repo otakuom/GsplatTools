@@ -19,7 +19,7 @@ GSplatTools creates the required white Constant material automatically.
 ## What this tool is
 
 GSplatTools makes SOG Gaussian splats native compositing assets in Nuke. It
-decodes SOG v2 data into Nuke's `ParticleField3DGaussianSplat`, then relies on
+decodes SOG data into Nuke's `ParticleField3DGaussianSplat`, then relies on
 Nuke's native Viewer and SplatRender for final display and rendering.
 
 ```text
@@ -194,7 +194,7 @@ Documentation images use **[Nelson Ghost Town, Car Shop - Las Vegas NV (XGRIDS P
 
 ## Current limits
 
-- SOGImport supports static **SOG v2** assets.
+- SOGImport supports static **SOG** assets.
 - Source assets are read-only.
 - The first decode is synchronous; repeated matching evaluations use the Nuke-managed decoded cache.
 - 4DGS, direct SOG editing, motion vectors, lasso/brush selection, Deep
