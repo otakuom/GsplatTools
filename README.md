@@ -100,6 +100,12 @@ Caching trades RAM for speed. Nuke reports this memory under the SOGImport node 
   </tr>
 </table>
 
+## Example Nuke workflow
+
+![GSplatTools example Nuke workflow showing SOG imports, native masking, scene merging, SplatRender, AOV generation, and Write output](docs/images/gsplattools-nuke-workflow.png)
+
+This example combines multiple SOG assets in Nuke, applies a native volume mask, merges the Gaussian scenes, renders them through `SplatRender`, and sends the result through `GSplatAOV` to a standard Write node.
+
 ### Position and Normal AOV note
 
 `GSplatAOV` does not expose the original XYZ position or orientation of every Gaussian point. Position is reconstructed from the visible `SplatRender` depth using the matching render camera. Normal is then derived from neighbouring reconstructed-position pixels.
