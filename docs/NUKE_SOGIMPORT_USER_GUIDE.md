@@ -88,26 +88,26 @@ SH is captured view-dependent appearance, not physical relighting.
 The bottom of the SOG Import tab displays the installed version and an **Open
 Nuke User Guide** link.
 
-## Position and Normal AOVs — alpha
+## Position and Normal AOVs - alpha
 
 Choose **Nodes > GSplatTools > Compositing > GSplatAOV** and connect:
 
 ```text
-SplatRender → GSplatAOV input 0
-Camera      → GSplatAOV input 1
-GSplatAOV   → Viewer / Write
+SplatRender -> GSplatAOV input 0
+Camera      -> GSplatAOV input 1
+GSplatAOV   -> Viewer / Write
 ```
 
 It preserves `rgba` and `depth.Z`, then adds:
 
 | Layer | Meaning |
 | --- | --- |
-| `Position` | World position from native `DepthToPosition`. |
-| `normal` | Depth-surface normal derived from world-position derivatives. |
+| `Position` | Visible world position reconstructed from depth with native `DepthToPosition`. |
+| `normal` | Visible-surface normal derived from neighbouring reconstructed Position pixels. |
 
-Match the group’s **SplatRender depth** setting to SplatRender’s `1/Z`
-checkbox. `1/Z` is the native default. `normal` is encoded from 0–1; it is
-not a true per-Gaussian ellipsoid normal.
+Match the group's **SplatRender depth** setting to SplatRender's `1/Z` checkbox. `1/Z` is the native default.
+
+These AOVs are camera-view-dependent. They represent only the surface visible to the matching render camera; they are not the original XYZ array or orientation of every Gaussian. Sparse or transparent splats, missing depth samples, occlusion boundaries, and depth discontinuities may produce holes or unstable edges. `normal` is encoded from 0-1 and is not a true per-Gaussian ellipsoid normal.
 
 ## Volume masking — alpha
 
@@ -169,13 +169,19 @@ Writes use 100% splats and the highest SH available in the asset regardless of t
 
 ### Why does position look colourful?
 
-`Position` stores world X/Y/Z as RGB data; it is not a beauty image.
+`Position` stores reconstructed world-space XYZ values as RGB components, so its false-colour appearance is expected. It is reconstructed from visible `SplatRender` depth with the matching render camera; it is not the original position array for every Gaussian point.
+
+Normal is derived from neighbouring Position pixels. Both passes are camera-view-dependent visible-surface AOVs, and gaps may appear in sparse, transparent, occluded, or discontinuous regions.
 
 ### Why is there no physical splat shadow catcher?
 
 Native SplatRender documents beauty, depth, deep, and motion blur—not a
 native-light shadow AOV for splats. A physically valid shadow catcher needs a
 proxy or custom shadow solution, so GSplatTools does not fake one.
+
+## Example asset attribution
+
+Documentation images use **[Nelson Ghost Town, Car Shop - Las Vegas NV (XGRIDS PortalCam)](https://superspl.at/scene/dd8d9c8b)** by **[Paolo Tosolini](https://superspl.at/user/tosolini)**, licensed under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**. Changes: rendered in Foundry Nuke with GSplatTools as RGB, Depth, reconstructed Position, and derived Normal outputs.
 
 ## Current limits
 

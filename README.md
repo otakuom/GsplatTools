@@ -81,6 +81,30 @@ SOG is compressed storage, not a lower-quality render mode. Visual quality depen
 - Automatic SH3 request fallback to SH0
 - Nuke Viewer and Write/SplatRender evaluation
 
+
+## Example output
+
+<table>
+  <tr>
+    <td align="center"><strong>Beauty (RGB)</strong><br><img src="docs/images/nelson-ghost-town-rgb.png" alt="GSplatTools RGB beauty render" width="100%"></td>
+    <td align="center"><strong>Depth</strong><br><img src="docs/images/nelson-ghost-town-depth.png" alt="GSplatTools depth pass" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>World Position</strong><br><img src="docs/images/nelson-ghost-town-position.png" alt="GSplatTools camera-depth-reconstructed world-position pass" width="100%"></td>
+    <td align="center"><strong>Derived Normal</strong><br><img src="docs/images/nelson-ghost-town-normal.png" alt="GSplatTools depth-derived normal pass" width="100%"></td>
+  </tr>
+</table>
+
+### Position and Normal AOV note
+
+`GSplatAOV` does not expose the original XYZ position or orientation of every Gaussian point. Position is reconstructed from the visible `SplatRender` depth using the matching render camera. Normal is then derived from neighbouring reconstructed-position pixels.
+
+These are camera-view-dependent, visible-surface compositing AOVs. They change with the render camera and can contain gaps or unstable edges where projected splats are sparse, transparent, occluded, or separated by depth discontinuities. The Normal pass is not a true per-Gaussian normal.
+
+### Example asset credit
+
+The example images above are Nuke renders made with GSplatTools from **[Nelson Ghost Town, Car Shop - Las Vegas NV (XGRIDS PortalCam)](https://superspl.at/scene/dd8d9c8b)** by **[Paolo Tosolini](https://superspl.at/user/tosolini)**. The source Gaussian Splat is licensed under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**. Changes: rendered in Foundry Nuke with GSplatTools and presented as RGB, Depth, reconstructed Position, and derived Normal outputs.
+
 ## Current boundaries
 
 - Static SOG v2 only
