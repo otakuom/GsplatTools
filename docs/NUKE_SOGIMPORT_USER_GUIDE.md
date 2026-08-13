@@ -1,0 +1,186 @@
+# GSplatTools for Nuke
+
+## Quick Start
+
+```text
+SOG asset → SOGImport → SplatRender → Viewer / Write
+```
+
+1. Install `GSplatTools` in `C:\\Users\\<user>\\.nuke\\GSplatTools` and add
+   `nuke.pluginAddPath('./GSplatTools')` to your user `init.py`.
+2. Restart Nuke 17.0v1 or later.
+3. Choose **Nodes > GSplatTools > SOG Import**.
+4. Select a `.sog` file. Start at **20% Viewport Quality** and **SH3**.
+5. Connect the new SOGImport to native `SplatRender`, then connect the same
+   Camera to SplatRender and view or Write the result.
+
+GSplatTools creates the required white Constant material automatically.
+
+## What this tool is
+
+GSplatTools makes SOG Gaussian splats native compositing assets in Nuke. It
+decodes SOG v2 data into Nuke's `ParticleField3DGaussianSplat`, then relies on
+Nuke's native Viewer and SplatRender for final display and rendering.
+
+```text
+SOG archive → native C++ decoder → ParticleField3DGaussianSplat
+                                       ├─ Viewer
+                                       ├─ Field masking
+                                       └─ SplatRender → beauty / depth / AOVs
+```
+
+The stable production component is **SOGImport v0.6.1**. `GSplatAOV` and
+`GSplatMask` are compositor-focused alpha tools and should be validated in the
+current Nuke host before they are used in a final script.
+
+## Understanding SOG
+
+Gaussian PLY normally stores many floating-point values per splat: position,
+scale, rotation, opacity, colour, and spherical-harmonic (SH) coefficients.
+SOG stores comparable data as a compressed bundle of metadata and packed
+attribute images. GSplatTools reconstructs those values while loading; it does
+not first expand the asset into a huge PLY on disk.
+
+| Matched Vegetables asset | SOG | Gaussian PLY |
+| --- | ---: | ---: |
+| Splats | 2,550,850 | 2,550,850 |
+| File size | 32.6 MB | 602.0 MB |
+| Mean full-quality decode | 0.770 s | 4.100 s |
+
+For this asset SOG was **18.5× smaller** and decoded **5.3× faster**. This is
+a CPU decode measurement, not a claim about Nuke's SplatRender GPU speed.
+
+## Quality presets
+
+| Task | Viewport Quality | SH | Viewer Final Quality |
+| --- | ---: | ---: | --- |
+| Layout / framing | 5–10% | SH0–SH1 | Off |
+| Lookdev | 10–20% | SH2–SH3 | Off |
+| Animation review | 20–50% | SH2 | Off |
+| Integration review | 50–100% | SH3 | On when needed |
+| Final Write | automatic 100% | automatic asset maximum SH | not required |
+
+Use **Viewer Final Quality** only for a beauty check. A Write temporarily
+forces 100% splats and the highest SH available in the asset, then restores the state that existed before render.
+
+## SH guide
+
+| Level | Practical meaning | Best use |
+| --- | --- | --- |
+| SH0 | Base colour only | fast layout and masks |
+| SH1 | simple view dependence | fast lookdev |
+| SH2 | more captured view dependence | normal interactive work |
+| SH3 | full source appearance | review and final rendering |
+
+SH is captured view-dependent appearance, not physical relighting.
+
+## SOGImport controls
+
+| Control | Meaning |
+| --- | --- |
+| Viewport Quality | Deterministic subset of source splats for interactive work. |
+| Viewport SH | SH0–SH3 for Viewer evaluation. |
+| Viewer Final Quality | 100% splats and the highest SH available in the asset in the Viewer. |
+| Scale / Opacity | Multiplies Gaussian radii or opacity without modifying the source. |
+| SOG Metadata | Stored source, count, bounds, generator, and archive size. |
+| Camera Culling | Optional linked-camera culling; off by default. |
+
+The bottom of the SOG Import tab displays the installed version and an **Open
+Nuke User Guide** link.
+
+## Position and Normal AOVs — alpha
+
+Choose **Nodes > GSplatTools > Compositing > GSplatAOV** and connect:
+
+```text
+SplatRender → GSplatAOV input 0
+Camera      → GSplatAOV input 1
+GSplatAOV   → Viewer / Write
+```
+
+It preserves `rgba` and `depth.Z`, then adds:
+
+| Layer | Meaning |
+| --- | --- |
+| `Position` | World position from native `DepthToPosition`. |
+| `normal` | Depth-surface normal derived from world-position derivatives. |
+
+Match the group’s **SplatRender depth** setting to SplatRender’s `1/Z`
+checkbox. `1/Z` is the native default. `normal` is encoded from 0–1; it is
+not a true per-Gaussian ellipsoid normal.
+
+## Volume masking — alpha
+
+Select a splat scene node, then choose **Nodes > GSplatTools > Masking >
+GSplatMask**. It creates this non-destructive native graph:
+
+```text
+SOGImport → GeoDeletePoints (GSplatMask) → SplatRender
+                     ↑
+          FieldShape (GSplatMask_Volume)
+                     ↑
+              Axis (GSplatMask_Control)
+```
+
+The visible FieldShape stays top-level so Nuke's 3D Viewer can evaluate it.
+For day-to-day work, select `GSplatMask_Control`: its native Axis is the single
+move/rotate/scale control for the mask. Choose Sphere or Box in FieldShape, then
+enable **Invert Points Mask** in GSplatMask to keep only the splats inside it.
+
+The SOG is not modified.
+
+## Splat editing
+
+GSplatEdit is not included in this release. `SOGImport` remains a stable,
+read-only loader; use `GSplatMask` for non-destructive Box or Sphere isolation.
+Native per-splat lasso, brush, and editing will return only after a separately
+validated Nuke 3D Viewer implementation is available.
+
+## Camera culling
+
+1. Select exactly one `SOGImport` and one unparented Camera.
+2. Run **Nodes > GSplatTools > Link Selected Camera for Culling**.
+3. Start at 1–10% quality and check wide moves, reflections, and camera edges.
+
+The helper links camera transform, focal, aperture, near, and far. Start with
+the default 10% padding and disable culling when off-camera splats matter.
+
+## Performance tips
+
+- Start large scans at 10–20% and SH1–SH2.
+- Leave Viewer Final Quality off while navigating.
+- Disable unused high-resolution SOG nodes before a heavy render: current
+  final-quality enforcement affects all SOGImport nodes in the script, not
+  only the active Write dependency tree.
+- Use a mask volume or culling only when splats are genuinely unnecessary.
+
+## FAQ
+
+### Why does SuperSplat look slightly different?
+
+GSplatTools decodes attributes, while Nuke SplatRender performs final
+projection, filtering, sorting, alpha accumulation, and colour handling.
+Compare matched linear EXRs, camera, resolution, alpha, and SH before changing
+scale, opacity, or gamma.
+
+### Why is Write slower than the Viewer?
+
+Writes use 100% splats and the highest SH available in the asset regardless of the interactive preview setting.
+
+### Why does position look colourful?
+
+`Position` stores world X/Y/Z as RGB data; it is not a beauty image.
+
+### Why is there no physical splat shadow catcher?
+
+Native SplatRender documents beauty, depth, deep, and motion blur—not a
+native-light shadow AOV for splats. A physically valid shadow catcher needs a
+proxy or custom shadow solution, so GSplatTools does not fake one.
+
+## Current limits
+
+- SOGImport supports static **SOG v2** assets.
+- Source assets are read-only.
+- Decode is synchronous; use preview settings for large assets.
+- 4DGS, direct SOG editing, motion vectors, lasso/brush selection, Deep
+  authoring, and physically correct splat shadows are not included in this release.

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Nuke user/runtime artifacts
+*.nk
+*.nknc
+*.autosave
+
+# Build products and CMake state
+native/build/
+native/build-*/
+native/_deps/
+native/CMakeCache.txt
+native/CMakeFiles/
+*.sln
+*.vcxproj*
+*.obj
+*.pdb
+*.lib
+*.exp
+*.dll
+*.so
+*.dylib
+
+# Assets and private release packages
+examples/*.sog
+*.sog
+*.ply
+*.splat
+*.zip
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
