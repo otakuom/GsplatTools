@@ -1,3 +1,4 @@
+#include "SOGDecodeCache.h"
 #include "SOGDecoder.h"
 
 #include "DDImage/Hash.h"
@@ -145,10 +146,11 @@ public:
                 static_cast<SOGImport*>(
                     sourceGeomOp());
 
-            SOGData data;
+            std::shared_ptr<const SOGData> decodedData;
+            bool cacheHit = false;
             std::string decodeError;
 
-            if (!node->decode(data, decodeError)) {
+            if (!node->decode(decodedData, cacheHit, decodeError)) {
                 std::fprintf(
                     stderr,
                     "[GSplatTools] decode failed: %s\n",
@@ -164,12 +166,23 @@ public:
                 return;
             }
 
-            std::fprintf(
-                stderr,
-                "[GSplatTools] decode passed | displayed=%zu source=%zu time=%.3f s\n",
-                data.displayedCount,
-                data.sourceCount,
-                data.totalDecodeSeconds);
+            const SOGData& data = *decodedData;
+
+            if (cacheHit) {
+                std::fprintf(
+                    stderr,
+                    "[GSplatTools] decode cache hit | displayed=%zu source=%zu\n",
+                    data.displayedCount,
+                    data.sourceCount);
+            }
+            else {
+                std::fprintf(
+                    stderr,
+                    "[GSplatTools] decode passed | displayed=%zu source=%zu time=%.3f s\n",
+                    data.displayedCount,
+                    data.sourceCount,
+                    data.totalDecodeSeconds);
+            }
             std::fflush(stderr);
 
             usg::LayerRef layer = editLayer();
@@ -410,7 +423,13 @@ public:
         : SourceGeomOp(
             node,
             BuildEngine<Engine>())
+        , decodeCache_(SOGDecodeCache::create(this))
     {
+    }
+
+    ~SOGImport() override
+    {
+        delete decodeCache_;
     }
 
     const char* Class() const override
@@ -494,7 +513,7 @@ public:
             callback,
             "gsplat_release_info",
             "",
-            "GSplatTools — SOGImport v0.6.1");
+            "GSplatTools — SOGImport v0.6.2");
 
         Named_Text_knob(
             callback,
@@ -561,7 +580,8 @@ public:
     }
 
     bool decode(
-        SOGData& data,
+        std::shared_ptr<const SOGData>& data,
+        bool& cacheHit,
         std::string& error,
         bool forceFullQuality = false,
         bool ignoreCameraCulling = false)
@@ -626,10 +646,12 @@ public:
         options.cameraFar = std::max(options.cameraNear + 1.0e-6, cameraFar_);
         options.cameraPadding = std::max(0.0, cameraPadding_);
 
-        return decoder_.decode(
+        return decodeCache_->acquire(
             resolvedFilename,
             options,
+            decoder_,
             data,
+            cacheHit,
             error);
     }
 
@@ -666,6 +688,7 @@ private:
     double cameraPadding_ = 0.1;
 
     SOGDecoder decoder_;
+    SOGDecodeCache* decodeCache_ = nullptr;
 
     static const GeomOp::Description description;
 };

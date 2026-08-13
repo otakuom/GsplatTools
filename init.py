@@ -46,6 +46,6 @@ for _native in _NATIVE_CANDIDATES:
 import gsplat_quality_callbacks  # noqa: E402,F401
 
 print(
-    "[GSplatTools] SOGImport v0.6.1 loaded (%s): %s"
+    "[GSplatTools] SOGImport v0.6.2 loaded (%s): %s"
     % (_SYSTEM, _ROOT)
 )

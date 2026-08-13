@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.2 - Nuke-managed decoded cache
+
+- Added one bounded decoded SOG snapshot per SOGImport node.
+- Cache keys include absolute source path, file size/time, preview percentage, SH degree, and camera-culling settings.
+- Registered decoded arrays with Nuke's `MemoryHolder` API so Nuke reports and evicts the cache through its general memory manager and **Cache > Clear Buffers**.
+- Uses Foundry's lock primitive only for short lookup/swap operations; archive and WebP decoding occurs outside the lock.
+- Made final-frame quality enforcement idempotent so unchanged knobs are no longer deliberately invalidated.
+- Host-tested cache hits at 2.98M SH3, 5M SH3, and 9.52M SH0 splats.
+- Validated quality/SH invalidation, managed eviction, ten-frame reuse, clean shutdown, and byte-identical EXR output.
+- Fixed GSplatMask's Nuke 17 FieldShape token and Windows console-safe status message.
+- Cached two-frame pipelines were 17.7-18.3% faster than v0.6.1 in two matched tests; retained decoded arrays increase RAM until Nuke evicts or clears them.
+
 ## 0.6.1 - stability and SH compatibility
 
 - Removed the abandoned shared decoded-asset cache from production SOGImport.

@@ -29,7 +29,7 @@ SOG archive → native C++ decoder → ParticleField3DGaussianSplat
                                        └─ SplatRender → beauty / depth / AOVs
 ```
 
-The stable production component is **SOGImport v0.6.1**. `GSplatAOV` and
+The stable production component is **SOGImport v0.6.2**. `GSplatAOV` and
 `GSplatMask` are compositor-focused alpha tools and should be validated in the
 current Nuke host before they are used in a final script.
 
@@ -41,14 +41,14 @@ SOG stores comparable data as a compressed bundle of metadata and packed
 attribute images. GSplatTools reconstructs those values while loading; it does
 not first expand the asset into a huge PLY on disk.
 
-| Matched Vegetables asset | SOG | Gaussian PLY |
-| --- | ---: | ---: |
-| Splats | 2,550,850 | 2,550,850 |
-| File size | 32.6 MB | 602.0 MB |
-| Mean full-quality decode | 0.770 s | 4.100 s |
+| Matched asset | Splats | PLY size | SOG size | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Preikestolen | 2,976,886 | 670.0 MiB | 37.5 MiB | 94.40% |
+| Railink Southern Ontario | 4,999,193 | 1,125.2 MiB | 68.3 MiB | 93.93% |
 
-For this asset SOG was **18.5× smaller** and decoded **5.3× faster**. This is
-a CPU decode measurement, not a claim about Nuke's SplatRender GPU speed.
+Across both assets, SOG required 16.96x fewer bytes. With the v0.6.2 decoded cache, full-quality two-frame pipelines were 17.7-18.3% faster than v0.6.1 and roughly 10% faster than the matched PLY pipelines on the tested machine. These are workflow measurements from one Windows/Nuke 17.0v1 system, not universal renderer claims.
+
+The first evaluation still decodes the compressed archive. Repeated evaluations reuse one immutable decoded snapshot per SOGImport node. This consumes additional RAM while cached; Nuke reports it and may evict it through the general memory manager.
 
 ## Quality presets
 
@@ -147,6 +147,11 @@ the default 10% padding and disable culling when off-camera splats matter.
 
 ## Performance tips
 
+- The first evaluation of a file/quality/SH combination performs a synchronous decode.
+- Later evaluations reuse the decoded snapshot and print `decode cache hit` in the console.
+- File, quality, SH, or camera-culling changes intentionally create a new snapshot.
+- Use **Cache > Clear Buffers** when you want Nuke to release decoded SOG memory immediately.
+- Nuke can also evict the cache automatically under memory pressure.
 - Start large scans at 10–20% and SH1–SH2.
 - Leave Viewer Final Quality off while navigating.
 - Disable unused high-resolution SOG nodes before a heavy render: current
@@ -155,6 +160,10 @@ the default 10% padding and disable culling when off-camera splats matter.
 - Use a mask volume or culling only when splats are genuinely unnecessary.
 
 ## FAQ
+
+### Why does RAM stay higher after the first full-quality evaluation?
+
+GSplatTools keeps one decoded snapshot per SOGImport node so later frames do not reopen and decode the SOG archive. SH3 arrays can be large. Nuke tracks this memory under the node and can free it automatically; choose **Cache > Clear Buffers** to release it manually. The next evaluation will decode again.
 
 ### Why does SuperSplat look slightly different?
 
@@ -187,6 +196,6 @@ Documentation images use **[Nelson Ghost Town, Car Shop - Las Vegas NV (XGRIDS P
 
 - SOGImport supports static **SOG v2** assets.
 - Source assets are read-only.
-- Decode is synchronous; use preview settings for large assets.
+- The first decode is synchronous; repeated matching evaluations use the Nuke-managed decoded cache.
 - 4DGS, direct SOG editing, motion vectors, lasso/brush selection, Deep
   authoring, and physically correct splat shadows are not included in this release.

@@ -57,12 +57,21 @@ def _set_native_state(node, final_quality):
     sh = node.knob("sh_degree")
     viewport_sh = node.knob("viewport_sh_degree")
     maximum_sh = _maximum_available_sh(node)
+    changed = False
     if full is not None:
-        full.setValue(bool(final_quality))
+        target_full = bool(final_quality)
+        if bool(full.value()) != target_full:
+            full.setValue(target_full)
+            changed = True
     if sh is not None:
         requested_sh = maximum_sh if final_quality else int(viewport_sh.value() if viewport_sh else 0)
-        sh.setValue(min(maximum_sh, max(0, requested_sh)))
-    _invalidate(node)
+        target_sh = min(maximum_sh, max(0, requested_sh))
+        if int(sh.value()) != target_sh:
+            sh.setValue(target_sh)
+            changed = True
+    if changed:
+        _invalidate(node)
+    return changed
 
 
 def install_render_policy(node):

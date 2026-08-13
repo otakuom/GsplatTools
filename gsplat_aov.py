@@ -2,7 +2,7 @@
 import nuke
 
 
-PACKAGE_VERSION = "0.6.1"
+PACKAGE_VERSION = "0.6.2"
 
 
 def _ensure_layer(name):

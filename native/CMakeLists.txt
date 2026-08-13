@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20 FATAL_ERROR)
-project(GSplatTools VERSION 0.6.1 LANGUAGES C CXX)
+project(GSplatTools VERSION 0.6.2 LANGUAGES C CXX)
 
 # Allows older dependency CMake files to configure under newer CMake.
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
@@ -126,6 +126,8 @@ find_package(Nuke REQUIRED)
 add_nuke_plugin(
     SOGImport
     src/SOGImport.cpp
+    src/SOGDecodeCache.cpp
+    src/SOGDecodeCache.h
     src/SOGDecoder.cpp
     src/SOGDecoder.h
     src/SOGData.h

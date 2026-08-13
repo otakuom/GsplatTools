@@ -38,7 +38,8 @@ def create_gsplat_mask():
     field["label"].setValue("GSplatTools selection volume\nSphere / Box driven by GSplatMask_Control")
     _set_knob(field, "preview_on", True)
     _set_knob(field, "preview_bounds", True)
-    _set_knob(field, "shape", "Sphere")
+    # Nuke Enumeration_Knob expects the internal token, not the display label.
+    _set_knob(field, "shape", "sphere")
     _set_knob(field, "radius", 1.0)
     # One dedicated Axis gives artists the familiar Nuke transform gizmo.
     # FieldShape follows it, leaving only the desired volume size to adjust.
@@ -56,7 +57,7 @@ def create_gsplat_mask():
     mask.setInput(0, scene)
     mask.setInput(1, field)
     mask["label"].setValue(
-        "GSplatTools — non-destructive splat mask\n"
+        "GSplatTools - non-destructive splat mask\n"
         "Default: remove inside | enable Invert Points Mask to isolate"
     )
     mask.setXpos(scene.xpos() + 290)
@@ -66,6 +67,6 @@ def create_gsplat_mask():
         node.setSelected(False)
     control.setSelected(True)
     control.showControlPanel()
-    print("[GSplatTools] GSplatMask created: %s → %s. Select GSplatMask_Volume in the 3D Viewer to move it."
+    print("[GSplatTools] GSplatMask created: %s -> %s. Select GSplatMask_Volume in the 3D Viewer to move it."
           % (scene.fullName(), mask.fullName()))
     return mask

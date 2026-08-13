@@ -8,7 +8,7 @@ Developed by **Omkar Kore**.
 
 ## Release
 
-Current version: **0.6.1**
+Current version: **0.6.2**
 
 - Tested host: Nuke 17.0v1
 - Tested platform: Windows x86_64
@@ -35,6 +35,7 @@ Linux and macOS source/build groundwork is included, but those binaries have not
   - Full assets render at SH3
 - Persistent source metadata and diagnostics
 - Optional manual camera culling
+- Nuke-managed decoded-data cache for repeated Viewer and Write evaluations
 
 ### GSplatAOV
 
@@ -46,7 +47,7 @@ A non-destructive native volume-mask setup for isolating splat regions using Nuk
 
 ## Installation
 
-1. Download `GSplatTools_0.6.1_CompositorTools.zip` from Releases.
+1. Download `GSplatTools_0.6.2_CompositorTools.zip` from Releases.
 2. Extract it as `C:\Users\YOUR_NAME\.nuke\GSplatTools`.
 3. Add this line to your personal `.nuke/init.py`:
 
@@ -70,9 +71,11 @@ Do not replace your personal `.nuke/init.py` with the package's internal `init.p
 
 ## Why SOG?
 
-Compared with a large uncompressed Gaussian PLY, SOG typically provides smaller files, faster transfers, quick metadata inspection, compressed attribute textures, and practical handling of multi-million-splat assets.
+Compared with a large Gaussian PLY, SOG provides much smaller storage and practical percentage-based viewport proxies. In two matched SH3 tests totaling 7,976,079 splats, SOG used **94.10% less disk space** overall (16.96x fewer bytes).
 
-SOG is compressed storage, not a lower-quality render mode. Visual quality depends on the exported data and the SH degree available in the asset.
+GSplatTools v0.6.2 also retains one decoded snapshot per SOGImport node for repeated evaluations. On the tested Windows/Nuke 17.0v1 workstation, cached two-frame full-quality SOG pipelines were **17.7-18.3% faster than v0.6.1** and about **10% faster than the matched PLY pipelines**.
+
+Caching trades RAM for speed. Nuke reports this memory under the SOGImport node and can evict it under memory pressure or through **Cache > Clear Buffers**. SOG is compressed storage, not a lower-quality render mode; visual quality depends on the exporter, quantization, and available SH degree.
 
 ## Tested results
 
@@ -80,6 +83,8 @@ SOG is compressed storage, not a lower-quality render mode. Visual quality depen
 - 9,515,693-splat SH0-only asset
 - Automatic SH3 request fallback to SH0
 - Nuke Viewer and Write/SplatRender evaluation
+- Managed cache reuse, quality/SH invalidation, memory eviction, and 10-frame stress rendering
+- Byte-identical cached and uncached EXRs for two matched SH3 assets
 
 
 ## Example output
