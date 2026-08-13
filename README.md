@@ -13,7 +13,7 @@ Current version: **0.6.2**
 - Tested host: Nuke 17.0v1
 - Tested platform: Windows x86_64
 - License: MIT
-- Download: [latest GitHub release](https://github.com/otakuom/GsplatTools/releases/latest)
+- Download: [latest GitHub release](https://github.com/Omkar-kore/GsplatTools/releases/latest)
 - Documentation: [Nuke Artist Guide](docs/NUKE_SOGIMPORT_USER_GUIDE.md)
 
 Linux and macOS source/build groundwork is included, but those binaries have not yet been host-tested and are not part of this release.
