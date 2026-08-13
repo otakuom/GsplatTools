@@ -129,13 +129,6 @@ enable **Invert Points Mask** in GSplatMask to keep only the splats inside it.
 
 The SOG is not modified.
 
-## Splat editing
-
-GSplatEdit is not included in this release. `SOGImport` remains a stable,
-read-only loader; use `GSplatMask` for non-destructive Box or Sphere isolation.
-Native per-splat lasso, brush, and editing will return only after a separately
-validated Nuke 3D Viewer implementation is available.
-
 ## Camera culling
 
 1. Select exactly one `SOGImport` and one unparented Camera.
@@ -197,5 +190,4 @@ Documentation images use **[Nelson Ghost Town, Car Shop - Las Vegas NV (XGRIDS P
 - SOGImport supports static **SOG** assets.
 - Source assets are read-only.
 - The first decode is synchronous; repeated matching evaluations use the Nuke-managed decoded cache.
-- 4DGS, direct SOG editing, motion vectors, lasso/brush selection, Deep
-  authoring, and physically correct splat shadows are not included in this release.
+- 4DGS, motion vectors, Deep authoring, and physically correct splat shadows are not included in this release.

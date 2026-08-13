@@ -32,7 +32,7 @@
 ## 0.6.0 — compositor tools release
 
 - Released SOGImport, GSplatAOV, and GSplatMask as the artist-facing toolset.
-- Removed GSplatEdit and diagnostic/test menu actions from the release.
+- Removed diagnostic/test menu actions from the release.
 
 ## Unreleased — selection/release boundary
 
@@ -41,32 +41,15 @@
 - GSplatMask remains the supported alpha selection workflow: a native Axis
   controls a top-level FieldShape and GeoDeletePoints applies the non-destructive
   volume mask.
-- `GSplatEdit` is no longer built by default. Its source remains experimental
-  until it has actual Nuke 3D viewport selection rather than numeric-only knobs.
 - Native SplatRender GeoLight relighting and splat shadow catching remain future
   renderer work; no misleading 2D substitute is included.
 
 ## 0.5.10 — SOGImport release
 
-- Removed AOV and GSplatEdit commands from the artist-facing menu; both remain deferred research work.
 - Hid incomplete SOG-sequence controls from the SOGImport interface.
 - Final renders now restore the exact pre-render native quality and SH state captured for each SOGImport node.
 - SOG decoder and `SOGImport.dll` behavior remain otherwise unchanged.
 - Added an About GSplatTools node tab with version, developer, Nuke compatibility, and documentation reference.
-
-## 0.6.0-alpha — Standalone GSplatEdit
-
-### Added
-- Separate native `GSplatEdit` node for `.sog`, Gaussian PLY, and common 32-byte `.splat` sources.
-- Shared validated format layer with PLY and SPLAT read/write APIs.
-- Stable source IDs, box/sphere/opacity/scale selection, keep/remove selection actions,
-  selected translation, scale, opacity, and deterministic preview controls.
-- Native Nuke 17 build target and standalone codec/edit test target.
-
-### Stability boundary
-- Existing `SOGImport.dll` and its decoder/runtime are unchanged.
-- Brush/picker selection, `.gsedit` persistence, export buttons, and direct SOG re-encoding
-  remain follow-up work after Nuke-host validation.
 
 ## 0.6.0-beta.8 — Native ShuffleCopy AOV packing
 

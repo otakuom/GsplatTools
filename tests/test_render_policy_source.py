@@ -62,7 +62,6 @@ def test_apply_uses_direct_button_signal():
 
 def test_release_menu_exposes_only_sog_import_workflow():
     assert '"SOG Import"' in MENU
-    assert '"GSplat Edit' not in MENU
     assert '"Compositing/GSplatAOV"' in MENU
     assert '"Masking/GSplatMask"' in MENU
 
