@@ -103,6 +103,14 @@ Caching trades RAM for speed. Nuke reports this memory under the SOGImport node 
 
 ## Example Nuke workflow
 
+### SOG import setup
+
+![GSplatTools SOG Import dialog showing asset contents, SH availability, viewport LOD, visible splat count, and memory estimate](docs/images/gsplattools-sogimport-dialog.png)
+
+The import dialog inspects the SOG before creating the node. It reports the available data, splat count, bounds, SH level, percentage-based viewport LOD, visible-splat estimate, and expected memory use.
+
+### Nuke node workflow
+
 ![GSplatTools example Nuke workflow showing SOG imports, native masking, scene merging, SplatRender, AOV generation, and Write output](docs/images/gsplattools-nuke-workflow.png)
 
 This example combines multiple SOG assets in Nuke, applies a native volume mask, merges the Gaussian scenes, renders them through `SplatRender`, and sends the result through `GSplatAOV` to a standard Write node.
