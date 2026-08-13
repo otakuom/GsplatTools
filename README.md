@@ -25,7 +25,8 @@ Linux and macOS source/build groundwork is included, but those binaries have not
 - Native SOG decoding
 - Position, scale, orientation, opacity, and SH0-SH3 data
 - Native Nuke Gaussian primitive output
-- Independent viewport percentage and SH controls
+- **Percentage-based LOD:** interactively display 1-100% of the splats for faster viewport work
+- Independent viewport LOD and SH-quality controls
 - Automatic 100% quality for Write renders
 - Viewer Final Quality override
 - Automatic SH capability detection:
