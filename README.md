@@ -121,7 +121,6 @@ The example images above are Nuke renders made with GSplatTools from **[Nelson G
 
 - Static SOG only
 - No 4DGS playback
-- No native splat editing or brush/lasso picking
 - No native Gaussian GeoLight relighting or self-shadow renderer
 - AOV normals are reconstructed from rendered depth
 - Windows is the only platform with a supplied, host-tested binary
