@@ -80,6 +80,8 @@ Caching trades RAM for speed. Nuke reports this memory under the SOGImport node 
 
 ## Tested results
 
+See the **[full validation and performance test report](docs/TEST_REPORT.md)** for methodology, detailed timings, stability checks, caveats and complete test-asset attribution.
+
 - 2,550,850-splat SH3 asset at full quality
 - 9,515,693-splat SH0-only asset
 - Automatic SH3 request fallback to SH0
