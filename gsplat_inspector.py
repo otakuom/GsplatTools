@@ -201,9 +201,9 @@ def _configure_release_footer(node):
     guide = Path(__file__).resolve().parent / "docs" / "NUKE_SOGIMPORT_USER_GUIDE.md"
     guide_url = escape(guide.as_uri(), quote=True)
     footer.setValue(
-        '<b>GSplatTools — SOGImport v0.6.2</b>'
+        '<b>GSplatTools — SOGImport v0.6.3</b>'
         ' &nbsp;|&nbsp; Developed by Omkar Kore'
-        ' &nbsp;|&nbsp; Nuke 17.0v1'
+        ' &nbsp;|&nbsp; Nuke %s' % escape(nuke.NUKE_VERSION_STRING)
     )
     docs.setValue('<a href="%s">Open Nuke User Guide</a>' % guide_url)
 

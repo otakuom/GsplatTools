@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.3 - Nuke 17.1 compatibility
+
+- Added a native Windows DLL compiled and host-tested against Nuke 17.1v1.
+- Added version-aware native plug-in loading so Nuke 17.0 and 17.1 use separate ABI-compatible binaries.
+- Updated CMake discovery to use the Nuke installation's supported `NukeConfig.cmake` package.
+- Updated the SOGImport footer to display the running Nuke host version.
+
 ## 0.6.2 - Nuke-managed decoded cache
 
 - Added one bounded decoded SOG snapshot per SOGImport node.

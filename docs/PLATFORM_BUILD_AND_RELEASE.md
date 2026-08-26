@@ -14,7 +14,7 @@ must be compiled for the exact host OS, CPU architecture, and Nuke version.
 ## Rules
 
 1. Build on the target operating system; do not cross-compile the Nuke plugin.
-2. Build against the same Nuke 17.0v1 NDK installed on the target host.
+2. Build against the same Nuke major/minor NDK installed on the target host.
 3. Test loading `SOGImport`, one SOG decode, and one SplatRender frame before
    distributing that platform artifact.
 4. Do not label Linux or macOS as release-supported until that host test passes.

@@ -8,9 +8,9 @@ Developed by **Omkar Kore**.
 
 ## Release
 
-Current version: **0.6.2**
+Current version: **0.6.3**
 
-- Tested host: Nuke 17.0v1
+- Tested hosts: Nuke 17.0v1 and Nuke 17.1v1
 - Tested platform: Windows x86_64
 - License: MIT
 - Download: [latest GitHub release](https://github.com/Omkar-kore/GsplatTools/releases/latest)
@@ -48,7 +48,7 @@ A non-destructive native volume-mask setup for isolating splat regions using Nuk
 
 ## Installation
 
-1. Download `GSplatTools_0.6.2_CompositorTools.zip` from Releases.
+1. Download `GSplatTools_0.6.3_CompositorTools.zip` from Releases.
 2. Extract it as `C:\Users\YOUR_NAME\.nuke\GSplatTools`.
 3. Add this line to your personal `.nuke/init.py`:
 
@@ -139,7 +139,7 @@ The example images above are Nuke renders made with GSplatTools from **[Nelson G
 
 See [Platform Build and Release](docs/PLATFORM_BUILD_AND_RELEASE.md).
 
-Requirements: Nuke 17.0v1 with NDK examples, CMake 3.20+, a matching supported compiler, and internet access during initial dependency configuration.
+Requirements: Nuke 17.0v1 or 17.1v1, CMake 3.20+, a matching supported compiler, and internet access during initial dependency configuration.
 
 ```bat
 cd path\to\GSplatTools\native

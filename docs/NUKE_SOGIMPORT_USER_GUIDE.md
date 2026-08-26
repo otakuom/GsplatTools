@@ -29,7 +29,7 @@ SOG archive → native C++ decoder → ParticleField3DGaussianSplat
                                        └─ SplatRender → beauty / depth / AOVs
 ```
 
-The stable production component is **SOGImport v0.6.2**. `GSplatAOV` and
+The stable production component is **SOGImport v0.6.3**. `GSplatAOV` and
 `GSplatMask` are compositor-focused alpha tools and should be validated in the
 current Nuke host before they are used in a final script.
 

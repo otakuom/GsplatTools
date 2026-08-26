@@ -513,7 +513,7 @@ public:
             callback,
             "gsplat_release_info",
             "",
-            "GSplatTools — SOGImport v0.6.2");
+            "GSplatTools — SOGImport v0.6.3");
 
         Named_Text_knob(
             callback,

@@ -1,11 +1,14 @@
 cmake_minimum_required(VERSION 3.20 FATAL_ERROR)
-project(GSplatTools VERSION 0.6.2 LANGUAGES C CXX)
+project(GSplatTools VERSION 0.6.3 LANGUAGES C CXX)
 
 # Allows older dependency CMake files to configure under newer CMake.
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+if(POLICY CMP0144)
+    cmake_policy(SET CMP0144 NEW)
+endif()
 
 if(WIN32)
-    set(_GSPLAT_DEFAULT_NUKE_ROOT "C:/Program Files/Nuke17.0v1")
+    set(_GSPLAT_DEFAULT_NUKE_ROOT "C:/Program Files/Nuke17.1v1")
 elseif(APPLE)
     set(_GSPLAT_DEFAULT_NUKE_ROOT "/Applications/Nuke 17.0v1/Nuke 17.0v1.app/Contents/MacOS")
 else()
@@ -20,11 +23,19 @@ set(
 )
 
 if(WIN32)
-    set(_GSPLAT_NUKE_EXECUTABLE "${NUKE_ROOT}/Nuke17.0.exe")
+    file(GLOB _GSPLAT_NUKE_EXECUTABLES "${NUKE_ROOT}/Nuke[0-9]*.exe")
+    list(LENGTH _GSPLAT_NUKE_EXECUTABLES _GSPLAT_NUKE_EXECUTABLE_COUNT)
+    if(_GSPLAT_NUKE_EXECUTABLE_COUNT GREATER 0)
+        list(GET _GSPLAT_NUKE_EXECUTABLES 0 _GSPLAT_NUKE_EXECUTABLE)
+    else()
+        set(_GSPLAT_NUKE_EXECUTABLE "${NUKE_ROOT}/Nuke.exe")
+    endif()
 elseif(APPLE)
-    set(_GSPLAT_NUKE_EXECUTABLE "${NUKE_ROOT}/Nuke 17.0")
+    file(GLOB _GSPLAT_NUKE_EXECUTABLES "${NUKE_ROOT}/Nuke [0-9]*")
+    list(GET _GSPLAT_NUKE_EXECUTABLES 0 _GSPLAT_NUKE_EXECUTABLE)
 else()
-    set(_GSPLAT_NUKE_EXECUTABLE "${NUKE_ROOT}/Nuke 17.0")
+    file(GLOB _GSPLAT_NUKE_EXECUTABLES "${NUKE_ROOT}/Nuke [0-9]*")
+    list(GET _GSPLAT_NUKE_EXECUTABLES 0 _GSPLAT_NUKE_EXECUTABLE)
 endif()
 
 if(NOT EXISTS "${_GSPLAT_NUKE_EXECUTABLE}")
@@ -33,9 +44,7 @@ if(NOT EXISTS "${_GSPLAT_NUKE_EXECUTABLE}")
     )
 endif()
 
-list(APPEND CMAKE_MODULE_PATH
-    "${NUKE_ROOT}/Documentation/NDKExamples/examples/CMake"
-)
+list(PREPEND CMAKE_PREFIX_PATH "${NUKE_ROOT}")
 
 if(MSVC)
     add_compile_definitions(
@@ -121,7 +130,13 @@ FetchContent_MakeAvailable(miniz)
 # Nuke plugin
 # ---------------------------------------------------------------------------
 
-find_package(Nuke REQUIRED)
+find_package(
+    Nuke
+    CONFIG
+    REQUIRED
+    PATHS "${NUKE_ROOT}/cmake"
+    NO_DEFAULT_PATH
+)
 
 add_nuke_plugin(
     SOGImport
